@@ -1,0 +1,12 @@
+# ---------------------------------------------------------------------------
+# TrustMail — Geliştirme (development) bağımlılıkları
+# ---------------------------------------------------------------------------
+# Önce prod bağımlılıklarını da kurar, ardından test/geliştirme araçlarını.
+# Kurulum:  pip install -r requirements-dev.txt
+-r requirements.txt
+
+# Test çatısı (hem pytest hem unittest.TestCase testlerini koşar)
+pytest==9.1.0
+
+# Not: fastapi.testclient.TestClient'in ihtiyaç duyduğu `httpx` zaten
+# requirements.txt içinde prod bağımlılığı olarak mevcut; tekrar eklenmedi.
