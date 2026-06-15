@@ -1,5 +1,5 @@
 /* ================================================================
-   TrustMail Vault — app.js
+   Zırh Vault — app.js
    İstemci tarafı SPA mantığı: navigasyon, formlar, API çağrıları, görüntüleme
    ================================================================ */
 
@@ -282,7 +282,7 @@
   if (btnDownloadBundle) {
     btnDownloadBundle.addEventListener("click", () => {
       if (!currentBundle) return;
-      downloadJson(currentBundle, "trustmail-paket.json");
+      downloadJson(currentBundle, "zirh-paket.json");
     });
   }
 
@@ -731,5 +731,5 @@
   }
 
   /* ---- Başlatma ---- */
-  console.log("TrustMail Vault yüklendi.");
+  console.log("Zırh Vault yüklendi.");
 })();

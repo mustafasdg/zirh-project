@@ -1,11 +1,11 @@
-# TrustMail — Güvenli Mesajlaşma ve Dosya Paylaşımı
+# Zırh — Güvenli Mesajlaşma ve Dosya Paylaşımı
 
 **Bilgi Güvenliği ve Kriptografi Dersi — Dönem Sonu Projesi**
 
 | | |
 |---|---|
 | **Takım Adı** | Apex |
-| **Proje Adı** | TrustMail – Güvenli Mesajlaşma ve Dosya Paylaşımı (Web) |
+| **Proje Adı** | Zırh – Güvenli Mesajlaşma ve Dosya Paylaşımı (Web) |
 | **Teslim Tarihi** | 18 Mayıs 2026 |
 | **Danışman** | Ahmet Ali Süzen |
 | **Takım Üyeleri** | Kemal Sebzeci (2312729009), Nasser Abdullah Hasan NASSER (2012721311) |
@@ -14,7 +14,7 @@
 
 ## 1. Proje Özeti
 
-TrustMail, güvenilmeyen ortamda veri gizliliği, bütünlüğü ve kimlik doğrulamasını sağlayan bir güvenli mesajlaşma ve dosya paylaşım uygulamasıdır.
+Zırh, güvenilmeyen ortamda veri gizliliği, bütünlüğü ve kimlik doğrulamasını sağlayan bir güvenli mesajlaşma ve dosya paylaşım uygulamasıdır.
 
 Kullanıcıdan gelen veriler **Regex** ile doğrulanır; mesaj ve dosyalar **AES-256-GCM** ile şifrelenir; AES anahtarı **RSA-OAEP** ile güvenli şekilde iletilir; mesajlar **RSA-PSS** dijital imza ile doğrulanır; parola ve veri bütünlüğü **PBKDF2/Scrypt** ve **SHA-256/512** ile korunur.
 
@@ -57,7 +57,7 @@ Kullanıcıdan gelen veriler **Regex** ile doğrulanır; mesaj ve dosyalar **AES
 ## 6. Proje Yapısı
 
 ```
-trustmail/
+zirh/
 ├── app/
 │   ├── main.py           # FastAPI uygulaması, API endpoint'leri, hata yönetimi
 │   ├── validators.py     # Regex doğrulama kuralları (e-posta, IBAN, TCKN vb.)
@@ -95,7 +95,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Uygulama açıldıktan sonra tarayıcıda `http://127.0.0.1:8000` adresine giderek **TrustMail Vault** arayüzüne erişebilirsiniz.
+Uygulama açıldıktan sonra tarayıcıda `http://127.0.0.1:8000` adresine giderek **Zırh Vault** arayüzüne erişebilirsiniz.
 
 ## 8. API Endpoint Listesi
 

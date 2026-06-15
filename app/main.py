@@ -65,7 +65,10 @@ HASH_LOG_SAMPLE = [
 
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="TrustMail")
+app = FastAPI(
+	title="Zırh",
+	description="Zırh — AES-256-GCM, RSA-2048 (OAEP/PSS), PBKDF2/Scrypt ve SHA-256/512 ile uçtan uca güvenli mesajlaşma ve dosya paylaşım API'si.",
+)
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 

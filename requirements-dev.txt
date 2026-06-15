@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# TrustMail — Geliştirme (development) bağımlılıkları
+# Zırh — Geliştirme (development) bağımlılıkları
 # ---------------------------------------------------------------------------
 # Önce prod bağımlılıklarını da kurar, ardından test/geliştirme araçlarını.
 # Kurulum:  pip install -r requirements-dev.txt
