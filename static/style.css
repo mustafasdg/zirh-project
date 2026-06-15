@@ -4,31 +4,41 @@
    DESIGN TOKENS
    ================================================================ */
 :root {
-	--bg: #0b0f1a;
-	--bg-accent: #111827;
-	--surface: rgba(255,255,255,0.04);
-	--surface-hover: rgba(255,255,255,0.07);
-	--glass: rgba(255,255,255,0.06);
-	--glass-border: rgba(255,255,255,0.10);
-	--text: #e8ecf4;
-	--text-secondary: #8b95a8;
-	--muted: #6b7280;
-	--card: rgba(17,24,39,0.7);
-	--border: rgba(255,255,255,0.08);
-	--primary: #14b8a6;
-	--primary-hover: #0d9488;
-	--primary-glow: rgba(20,184,166,0.25);
-	--accent: #818cf8;
-	--accent-glow: rgba(129,140,248,0.2);
-	--ok: #34d399;
-	--ok-bg: rgba(52,211,153,0.12);
-	--bad: #f87171;
-	--bad-bg: rgba(248,113,113,0.12);
-	--warn: #fbbf24;
-	--warn-bg: rgba(251,191,36,0.12);
-	--info-bg: rgba(20,184,166,0.12);
-	--shadow: 0 24px 60px rgba(0,0,0,0.35);
-	--radius: 16px;
+	/* Yüzeyler & arka plan — beyaz / açık gri */
+	--bg: #f4f6fb;                 /* sayfa: çok açık gri */
+	--bg-accent: #eef1f7;          /* select menü / ikincil yüzey */
+	--surface: #eef2f8;            /* hafif vurgulu açık gri yüzey */
+	--surface-hover: #e4e9f2;
+	--glass: #ffffff;              /* kartlar: temiz beyaz */
+	--glass-border: #e2e8f0;       /* ince açık gri kenarlık */
+	--card: #ffffff;
+	/* Metin — koyu gri tonları */
+	--text: #2b3445;               /* ana metin (koyu gri-lacivert) */
+	--text-secondary: #5b6678;     /* ikincil metin */
+	--muted: #8a93a6;              /* soluk metin */
+	--border: #e2e8f0;             /* genel kenarlık */
+	/* Accent — lacivert (navy) */
+	--primary: #1e3a8a;            /* lacivert */
+	--primary-hover: #172e6b;
+	--primary-glow: rgba(30,58,138,0.18);
+	--accent: #2563eb;             /* parlak mavi vurgu */
+	--accent-glow: rgba(37,99,235,0.15);
+	/* Durum renkleri — açık zemine uygun (koyu metin + açık tint) */
+	--ok: #15803d;
+	--ok-bg: #e7f6ec;
+	--bad: #b91c1c;
+	--bad-bg: #fdecec;
+	--warn: #b45309;
+	--warn-bg: #fbe7d2;
+	--info-bg: #e8eefc;
+	/* Girdi & kod yüzeyleri */
+	--input-bg: #f9fafc;
+	--code-bg: #eef2f8;
+	--code-text: #475569;
+	/* Gölge & yarıçap */
+	--shadow: 0 1px 2px rgba(15,23,42,0.04), 0 10px 28px rgba(15,23,42,0.07);
+	--shadow-sm: 0 1px 2px rgba(15,23,42,0.05);
+	--radius: 14px;
 	--radius-sm: 10px;
 	--transition: 0.25s cubic-bezier(.4,0,.2,1);
 }
@@ -39,9 +49,8 @@ body {
 	font-family: "Sora", sans-serif;
 	background: var(--bg);
 	background-image:
-		radial-gradient(ellipse at 20% 0%, rgba(20,184,166,0.12), transparent 50%),
-		radial-gradient(ellipse at 80% 10%, rgba(129,140,248,0.10), transparent 45%),
-		radial-gradient(ellipse at 50% 100%, rgba(20,184,166,0.06), transparent 50%);
+		radial-gradient(ellipse at 20% 0%, rgba(30,58,138,0.05), transparent 55%),
+		radial-gradient(ellipse at 80% 10%, rgba(37,99,235,0.04), transparent 50%);
 	color: var(--text);
 	min-height: 100vh;
 	line-height: 1.65;
@@ -53,7 +62,8 @@ body {
    ================================================================ */
 .app-header {
 	position: sticky; top: 0; z-index: 100;
-	background: rgba(11,15,26,0.82);
+	background: rgba(255,255,255,0.82);
+	box-shadow: var(--shadow-sm);
 	backdrop-filter: blur(20px) saturate(1.6);
 	-webkit-backdrop-filter: blur(20px) saturate(1.6);
 	border-bottom: 1px solid var(--border);
@@ -122,7 +132,7 @@ body {
 	box-shadow: var(--shadow);
 	transition: border-color var(--transition);
 }
-.glass-card:hover { border-color: rgba(255,255,255,0.14); }
+.glass-card:hover { border-color: #cbd5e1; box-shadow: 0 4px 14px rgba(15,23,42,0.08), 0 16px 36px rgba(15,23,42,0.09); }
 
 /* ================================================================
    FORMS
@@ -146,10 +156,10 @@ label {
 .helper-text { font-size: 0.8rem; color: var(--muted); }
 
 input, select, textarea {
-	background: rgba(255,255,255,0.05);
+	background: var(--input-bg);
 	border: 1px solid var(--border);
 	border-radius: var(--radius-sm);
-	padding: 0.7rem 0.9rem; font-size: 0.92rem;
+	padding: 0.8rem 1rem; font-size: 0.92rem;
 	color: var(--text); transition: all var(--transition);
 	font-family: inherit;
 }
@@ -157,7 +167,7 @@ textarea { resize: vertical; min-height: 80px; }
 input:focus, select:focus, textarea:focus {
 	outline: none; border-color: var(--primary);
 	box-shadow: 0 0 0 3px var(--primary-glow);
-	background: rgba(255,255,255,0.07);
+	background: #ffffff;
 }
 input::placeholder, textarea::placeholder { color: var(--muted); }
 select { cursor: pointer; }
@@ -167,9 +177,9 @@ select option { background: var(--bg-accent); color: var(--text); }
    BUTTONS
    ================================================================ */
 .btn-primary {
-	background: linear-gradient(135deg, var(--primary), #0ea5e9);
+	background: linear-gradient(135deg, var(--primary), var(--accent));
 	color: #fff; border: none; border-radius: var(--radius-sm);
-	padding: 0.75rem 1.5rem; font-size: 0.95rem; font-weight: 600;
+	padding: 0.8rem 1.6rem; font-size: 0.95rem; font-weight: 600;
 	cursor: pointer; transition: all var(--transition);
 	display: inline-flex; align-items: center; gap: 0.5rem;
 	font-family: inherit; align-self: flex-start;
@@ -199,9 +209,9 @@ select option { background: var(--bg-accent); color: var(--text); }
 
 /* Keep old selectors working */
 button[type="submit"], #btn-generate-rsa {
-	background: linear-gradient(135deg, var(--primary), #0ea5e9);
+	background: linear-gradient(135deg, var(--primary), var(--accent));
 	color: #fff; border: none; border-radius: var(--radius-sm);
-	padding: 0.75rem 1.5rem; font-size: 0.95rem; font-weight: 600;
+	padding: 0.8rem 1.6rem; font-size: 0.95rem; font-weight: 600;
 	cursor: pointer; transition: all var(--transition);
 	font-family: inherit; align-self: flex-start;
 	box-shadow: 0 4px 16px var(--primary-glow);
@@ -219,10 +229,10 @@ button[type="submit"]:active, #btn-generate-rsa:active { transform: translateY(0
 	border: 2px dashed var(--border); border-radius: var(--radius);
 	padding: 1.5rem; text-align: center; cursor: pointer;
 	transition: all var(--transition);
-	background: rgba(255,255,255,0.02);
+	background: var(--surface);
 }
 .file-drop-zone:hover, .file-drop-zone.dragover {
-	border-color: var(--primary); background: rgba(20,184,166,0.06);
+	border-color: var(--primary); background: var(--info-bg);
 }
 .file-drop-zone.has-file { border-color: var(--ok); background: var(--ok-bg); }
 .file-input-hidden { display: none; }
@@ -273,7 +283,7 @@ button[type="submit"]:active, #btn-generate-rsa:active { transform: translateY(0
 .decrypted-output, .decrypted-file-output { margin-top: 1.2rem; }
 .decrypted-output h4, .decrypted-file-output h4 { margin-bottom: 0.6rem; font-size: 1rem; }
 .decrypted-message-box {
-	background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+	background: var(--surface); border: 1px solid var(--border);
 	border-radius: var(--radius-sm); padding: 1rem;
 	font-size: 0.95rem; white-space: pre-wrap; word-break: break-word;
 	border-left: 4px solid var(--ok);
@@ -294,7 +304,7 @@ button[type="submit"]:active, #btn-generate-rsa:active { transform: translateY(0
 }
 .tool-result dt { font-weight: 600; color: var(--text-secondary); }
 .tool-result dd { margin: 0; }
-.tool-result pre { margin: 0.5rem 0 0; padding: 0.6rem; background: rgba(0,0,0,0.3); border-radius: 8px; overflow-x: auto; font-size: 0.78rem; white-space: pre-wrap; word-break: break-all; }
+.tool-result pre { margin: 0.5rem 0 0; padding: 0.6rem; background: var(--code-bg); border-radius: 8px; overflow-x: auto; font-size: 0.78rem; white-space: pre-wrap; word-break: break-all; }
 .tool-result h4 { margin: 0.8rem 0 0.3rem; font-size: 0.9rem; }
 .key-section { margin-bottom: 0.8rem; }
 .key-section:last-child { margin-bottom: 0; }
@@ -340,7 +350,7 @@ button[type="submit"]:active, #btn-generate-rsa:active { transform: translateY(0
    JSON VIEWER
    ================================================================ */
 .json-viewer {
-	background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+	background: var(--code-bg); border: 1px solid var(--border);
 	border-radius: var(--radius-sm); overflow: hidden;
 	max-width: 100%;
 }
@@ -354,7 +364,7 @@ button[type="submit"]:active, #btn-generate-rsa:active { transform: translateY(0
 .json-key { color: var(--accent); }
 .json-string { color: var(--ok); }
 .json-number { color: var(--warn); }
-.json-boolean { color: #f472b6; }
+.json-boolean { color: #be185d; }
 .json-null { color: var(--muted); }
 
 /* ================================================================
@@ -377,7 +387,7 @@ button[type="submit"]:active, #btn-generate-rsa:active { transform: translateY(0
    ================================================================ */
 .loading-overlay {
 	position: fixed; inset: 0; z-index: 9999;
-	background: rgba(11,15,26,0.75);
+	background: rgba(244,246,251,0.72);
 	backdrop-filter: blur(6px);
 	display: flex; align-items: center; justify-content: center;
 }
@@ -442,7 +452,7 @@ button[type="submit"]:active, #btn-generate-rsa:active { transform: translateY(0
 .output dl { margin: 0; display: grid; grid-template-columns: 140px 1fr; gap: 0.5rem; }
 .output dt { font-weight: 600; color: var(--text-secondary); }
 .output dd { margin: 0; word-break: break-all; font-family: "Spline Sans Mono", monospace; font-size: 0.85rem; }
-.output pre { margin: 0; padding: 0.8rem; background: rgba(0,0,0,0.3); border-radius: 8px; overflow-x: auto; font-family: "Spline Sans Mono", monospace; font-size: 0.82rem; }
+.output pre { margin: 0; padding: 0.8rem; background: var(--code-bg); border-radius: 8px; overflow-x: auto; font-family: "Spline Sans Mono", monospace; font-size: 0.82rem; }
 .step-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
 .step { display: flex; gap: 0.7rem; align-items: flex-start; border-radius: var(--radius-sm); padding: 0.7rem; border: 1px solid var(--border); }
 .step.success { border-left: 4px solid var(--ok); }
