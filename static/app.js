@@ -96,10 +96,10 @@
 
       const icon =
         step.status === "success"
-          ? "✅"
+          ? "✓"
           : step.status === "failed"
-          ? "❌"
-          : "⏭️";
+          ? "✗"
+          : "–";
 
       li.innerHTML = `
         <div class="stepper-marker">${icon}</div>
@@ -185,7 +185,6 @@
   function showFileName(file) {
     const sizeKb = (file.size / 1024).toFixed(1);
     dropContent.innerHTML = `
-      <span class="file-drop-icon">📄</span>
       <span class="file-drop-text"><strong>${escapeHtml(file.name)}</strong> (${sizeKb} KB)</span>
       <span class="file-drop-hint">Değiştirmek için tıklayın</span>
     `;
@@ -391,13 +390,13 @@
         if (data.signature_valid && data.integrity_valid) {
           verdict.className = "verify-verdict verdict-success";
           verdict.innerHTML =
-            '<span class="verdict-icon">✅</span> Tüm kontroller başarılı — mesaj özgün ve değiştirilmemiş.';
+            'Tüm kontroller başarılı — mesaj özgün ve değiştirilmemiş.';
         } else {
           verdict.className = "verify-verdict verdict-fail";
           const issues = [];
           if (!data.signature_valid) issues.push("imza geçersiz");
           if (!data.integrity_valid) issues.push("bütünlük uyuşmuyor");
-          verdict.innerHTML = `<span class="verdict-icon">⚠️</span> Uyarı: ${issues.join(", ")}. Mesaj değiştirilmiş olabilir.`;
+          verdict.innerHTML = `Uyarı: ${issues.join(", ")}. Mesaj değiştirilmiş olabilir.`;
         }
 
         // Çözülmüş mesaj
@@ -548,14 +547,14 @@
             <div class="key-section">
               <div class="key-header">
                 <h4>Açık Anahtar (Public Key)</h4>
-                <button class="btn-ghost btn-copy-keygen" data-key="pub" type="button">📋 Kopyala</button>
+                <button class="btn-ghost btn-copy-keygen" data-key="pub" type="button">Kopyala</button>
               </div>
               <pre class="mono">${escapeHtml(pubKey)}</pre>
             </div>
             <div class="key-section">
               <div class="key-header">
                 <h4>Özel Anahtar (Private Key)</h4>
-                <button class="btn-ghost btn-copy-keygen" data-key="priv" type="button">📋 Kopyala</button>
+                <button class="btn-ghost btn-copy-keygen" data-key="priv" type="button">Kopyala</button>
               </div>
               <pre class="mono">${escapeHtml(privKey)}</pre>
             </div>
@@ -632,7 +631,7 @@
         const valid = result.data.valid;
         out.innerHTML = `
           <div class="tool-result ${valid ? "ok" : "fail"}">
-            <strong>${valid ? "✅ İmza Geçerli" : "❌ İmza Geçersiz"}</strong>
+            <strong>${valid ? "İmza Geçerli" : "İmza Geçersiz"}</strong>
           </div>`;
         toast(valid ? "Geçerli!" : "Geçersiz!", valid ? "success" : "error");
       } catch (err) {
@@ -711,12 +710,11 @@
         };
 
         let html = '<div class="tool-result ' + (validation.all_valid ? "ok" : "fail") + '">';
-        html += `<strong>${validation.all_valid ? "✅ Tüm alanlar geçerli" : "⚠️ Bazı alanlarda hata var"}</strong>`;
+        html += `<strong>${validation.all_valid ? "Tüm alanlar geçerli" : "Bazı alanlarda hata var"}</strong>`;
         html += '<ul class="regex-results">';
         for (const [field, res] of Object.entries(validation.results)) {
-          const icon = res.valid ? "✅" : "❌";
           const label = fieldLabels[field] || field;
-          html += `<li>${icon} <strong>${escapeHtml(label)}:</strong> ${escapeHtml(res.message)}</li>`;
+          html += `<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(res.message)}</li>`;
         }
         html += "</ul></div>";
         out.innerHTML = html;

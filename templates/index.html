@@ -6,14 +6,12 @@
   <meta name="description" content="Zırh Vault — Askeri düzeyde kriptografi ile mesajlarınızı ve dosyalarınızı şifreleyin, imzalayın ve güvenle paylaşın." />
   <title>Zırh — Güvenli Mesajlaşma &amp; Dosya Paylaşımı</title>
   <link rel="stylesheet" href="/static/style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
 </head>
 <body>
   <!-- ============ HEADER ============ -->
   <header class="app-header" id="app-header">
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-icon">🔐</span>
         <div>
           <h1 class="brand-name">Zırh <span class="brand-accent">Vault</span></h1>
           <p class="brand-tagline">Güvenli mesajlaşma ve dosya paylaşımı</p>
@@ -21,19 +19,15 @@
       </div>
       <nav class="main-nav" id="main-nav">
         <button class="nav-btn active" data-view="create" id="nav-create">
-          <span class="nav-icon">✉️</span>
           <span class="nav-label">Oluştur</span>
         </button>
         <button class="nav-btn" data-view="share" id="nav-share">
-          <span class="nav-icon">📦</span>
           <span class="nav-label">Paylaş</span>
         </button>
         <button class="nav-btn" data-view="verify" id="nav-verify">
-          <span class="nav-icon">🔍</span>
           <span class="nav-label">Doğrula</span>
         </button>
         <button class="nav-btn" data-view="tools" id="nav-tools">
-          <span class="nav-icon">🛠️</span>
           <span class="nav-label">Araçlar</span>
         </button>
       </nav>
@@ -70,7 +64,6 @@
               <div class="file-drop-zone" id="file-drop-zone">
                 <input type="file" id="create-file" class="file-input-hidden" />
                 <div class="file-drop-content" id="file-drop-content">
-                  <span class="file-drop-icon">📎</span>
                   <span class="file-drop-text">Dosyayı buraya sürükleyin veya <strong>tıklayarak seçin</strong></span>
                   <span class="file-drop-hint">Maks. 5 MB — tüm dosya türleri</span>
                 </div>
@@ -79,7 +72,6 @@
             </div>
 
             <button type="submit" class="btn-primary btn-lg" id="btn-create">
-              <span class="btn-icon">🔒</span>
               Şifrele &amp; İmzala
             </button>
           </form>
@@ -92,7 +84,6 @@
           <ul class="stepper" id="create-stepper"></ul>
           <div class="result-actions">
             <button class="btn-primary" id="btn-view-package" type="button">
-              <span class="btn-icon">📦</span>
               Paylaşım Paketini Görüntüle
             </button>
           </div>
@@ -111,7 +102,7 @@
         <!-- Paket JSON -->
         <div class="glass-card" id="share-bundle-card">
           <div class="card-title-row">
-            <h3>📦 Şifreli Paket</h3>
+            <h3>Şifreli Paket</h3>
             <span class="pill pill-info">Alıcıya gönderin</span>
           </div>
           <p class="helper-text">Şifreli mesaj, sarılmış anahtar, imza ve bütünlük hash'i içerir. Herkese açık paylaşılabilir.</p>
@@ -120,10 +111,10 @@
           </div>
           <div class="share-actions">
             <button class="btn-ghost" id="btn-copy-bundle" type="button" disabled>
-              📋 JSON Kopyala
+              JSON Kopyala
             </button>
             <button class="btn-ghost" id="btn-download-bundle" type="button" disabled>
-              ⬇️ .json İndir
+              .json İndir
             </button>
           </div>
         </div>
@@ -131,7 +122,7 @@
         <!-- Özel Anahtar -->
         <div class="glass-card" id="share-key-card">
           <div class="card-title-row">
-            <h3>🔑 Özel Anahtar (Private Key)</h3>
+            <h3>Özel Anahtar (Private Key)</h3>
             <span class="pill pill-warn">Gizli tutun!</span>
           </div>
           <p class="helper-text">Bunu alıcıya <strong>ayrı ve güvenli bir kanal</strong> üzerinden paylaşın (örn. yüz yüze, Signal vb.). Pakete dahil etmeyin.</p>
@@ -140,7 +131,7 @@
           </div>
           <div class="share-actions">
             <button class="btn-ghost" id="btn-copy-key" type="button" disabled>
-              📋 Anahtarı Kopyala
+              Anahtarı Kopyala
             </button>
           </div>
         </div>
@@ -163,7 +154,7 @@
               <div class="form-row">
                 <span class="helper-text">Gönderenden alınan JSON paketi.</span>
                 <label class="file-upload-inline" for="verify-file-input">
-                  📂 .json Yükle
+                  .json Yükle
                   <input type="file" id="verify-file-input" accept=".json" class="file-input-hidden" />
                 </label>
               </div>
@@ -176,7 +167,6 @@
             </div>
 
             <button type="submit" class="btn-primary btn-lg" id="btn-verify">
-              <span class="btn-icon">🔍</span>
               Doğrula &amp; Çöz
             </button>
           </form>
@@ -196,7 +186,7 @@
           <div class="decrypted-file-output hidden" id="decrypted-file-output">
             <h4>Çözülmüş Dosya</h4>
             <button class="btn-ghost" id="btn-download-decrypted-file" type="button">
-              ⬇️ Çözülmüş Dosyayı İndir
+              Çözülmüş Dosyayı İndir
             </button>
           </div>
         </div>
@@ -213,7 +203,7 @@
       <div class="tools-grid">
         <!-- Mesaj Şifreleme -->
         <div class="glass-card tool-card">
-          <h3>🔒 AES-256-GCM Şifreleme</h3>
+          <h3>AES-256-GCM Şifreleme</h3>
           <form id="tool-encrypt-form" autocomplete="off">
             <div class="form-group">
               <label for="tool-encrypt-text">Düz Metin</label>
@@ -226,7 +216,7 @@
 
         <!-- Metin Hash -->
         <div class="glass-card tool-card">
-          <h3>#️⃣ SHA Hash</h3>
+          <h3>SHA Hash</h3>
           <form id="tool-hash-form" autocomplete="off">
             <div class="form-group">
               <label for="tool-hash-text">Hashlenecek Metin</label>
@@ -246,7 +236,7 @@
 
         <!-- RSA Anahtar Üretimi -->
         <div class="glass-card tool-card">
-          <h3>🔑 RSA Anahtar Çifti</h3>
+          <h3>RSA Anahtar Çifti</h3>
           <p class="helper-text">Şifreleme ve imzalama için yeni bir 2048-bit RSA anahtar çifti üretin.</p>
           <button class="btn-primary" id="btn-tool-keygen" type="button">Anahtar Üret</button>
           <div class="tool-output hidden" id="tool-keygen-output"></div>
@@ -254,7 +244,7 @@
 
         <!-- Mesaj İmzalama -->
         <div class="glass-card tool-card">
-          <h3>✍️ RSA-PSS İmzalama</h3>
+          <h3>RSA-PSS İmzalama</h3>
           <form id="tool-sign-form" autocomplete="off">
             <div class="form-group">
               <label for="tool-sign-message">Mesaj</label>
@@ -271,7 +261,7 @@
 
         <!-- İmza Doğrulama -->
         <div class="glass-card tool-card">
-          <h3>✅ İmza Doğrulama</h3>
+          <h3>İmza Doğrulama</h3>
           <form id="tool-verify-form" autocomplete="off">
             <div class="form-group">
               <label for="tool-verify-message">Mesaj</label>
@@ -292,7 +282,7 @@
 
         <!-- Parola Hash -->
         <div class="glass-card tool-card">
-          <h3>🔐 Parola Hashleme</h3>
+          <h3>Parola Hashleme</h3>
           <form id="tool-password-form" autocomplete="off">
             <div class="form-group">
               <label for="tool-password-text">Parola</label>
@@ -312,7 +302,7 @@
 
         <!-- Regex Doğrulama -->
         <div class="glass-card tool-card">
-          <h3>📝 Regex Doğrulama</h3>
+          <h3>Regex Doğrulama</h3>
           <form id="tool-regex-form" autocomplete="off">
             <div class="form-group">
               <label for="tool-regex-email">E-posta</label>
