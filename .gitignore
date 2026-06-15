@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------------------
+# TrustMail — .gitignore (Python / FastAPI)
+# ---------------------------------------------------------------------------
+
+# Sanal ortamlar (virtual environments)
+.venv/
+venv/
+env/
+ENV/
+
+# Python byte-code / derleme çıktıları
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Paketleme / dağıtım
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Test & kapsam (coverage) çıktıları
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.cache/
+
+# Tip denetimi / linter önbellekleri
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+
+# Gizli bilgiler & ortam değişkenleri — ASLA commit edilmemeli
+.env
+.env.*
+*.env
+
+# Kriptografik anahtarlar & sertifikalar (bu proje için kritik!)
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+private_key*
+*_private.*
+
+# IDE / editör
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Loglar
+*.log
+logs/

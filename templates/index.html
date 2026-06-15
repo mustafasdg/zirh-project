@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TrustMail Vault — Askeri düzeyde kriptografi ile mesajlarınızı ve dosyalarınızı şifreleyin, imzalayın ve güvenle paylaşın." />
+  <title>TrustMail — Güvenli Mesajlaşma &amp; Dosya Paylaşımı</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
+</head>
+<body>
+  <!-- ============ HEADER ============ -->
+  <header class="app-header" id="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">🔐</span>
+        <div>
+          <h1 class="brand-name">TrustMail <span class="brand-accent">Vault</span></h1>
+          <p class="brand-tagline">Güvenli mesajlaşma ve dosya paylaşımı</p>
+        </div>
+      </div>
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-btn active" data-view="create" id="nav-create">
+          <span class="nav-icon">✉️</span>
+          <span class="nav-label">Oluştur</span>
+        </button>
+        <button class="nav-btn" data-view="share" id="nav-share">
+          <span class="nav-icon">📦</span>
+          <span class="nav-label">Paylaş</span>
+        </button>
+        <button class="nav-btn" data-view="verify" id="nav-verify">
+          <span class="nav-icon">🔍</span>
+          <span class="nav-label">Doğrula</span>
+        </button>
+        <button class="nav-btn" data-view="tools" id="nav-tools">
+          <span class="nav-icon">🛠️</span>
+          <span class="nav-label">Araçlar</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-main">
+
+    <!-- ============ VIEW: PAKET OLUŞTUR ============ -->
+    <section class="view active" id="view-create">
+      <div class="view-header">
+        <h2>Güvenli Paket Oluştur</h2>
+        <p class="view-subtitle">Mesajınızı yazın, dosya ekleyin ve askeri düzey şifreleme ile koruma altına alın.</p>
+      </div>
+
+      <div class="create-layout">
+        <!-- Giriş Formu -->
+        <div class="glass-card create-form-card" id="create-form-card">
+          <form id="create-form" autocomplete="off">
+            <div class="form-group">
+              <label for="create-sender">Gönderen Adı <span class="optional-tag">isteğe bağlı</span></label>
+              <input type="text" id="create-sender" placeholder="örn. Kemal" />
+              <span class="helper-text">Alıcıya gönderen adı olarak gösterilir.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="create-message">Mesaj <span class="required-tag">zorunlu</span></label>
+              <textarea id="create-message" rows="5" placeholder="Gizli mesajınızı buraya yazın..."></textarea>
+              <span class="helper-text">AES-256-GCM ile şifrelenir ve RSA-PSS ile imzalanır.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="create-file">Dosya Ekle <span class="optional-tag">isteğe bağlı</span></label>
+              <div class="file-drop-zone" id="file-drop-zone">
+                <input type="file" id="create-file" class="file-input-hidden" />
+                <div class="file-drop-content" id="file-drop-content">
+                  <span class="file-drop-icon">📎</span>
+                  <span class="file-drop-text">Dosyayı buraya sürükleyin veya <strong>tıklayarak seçin</strong></span>
+                  <span class="file-drop-hint">Maks. 5 MB — tüm dosya türleri</span>
+                </div>
+              </div>
+              <span class="helper-text">Dosya aynı AES-256-GCM anahtarı ile şifrelenir.</span>
+            </div>
+
+            <button type="submit" class="btn-primary btn-lg" id="btn-create">
+              <span class="btn-icon">🔒</span>
+              Şifrele &amp; İmzala
+            </button>
+          </form>
+        </div>
+
+        <!-- Sonuçlar -->
+        <div class="glass-card create-results-card hidden" id="create-results-card">
+          <h3>Güvenlik İşlem Adımları</h3>
+          <p class="view-subtitle">Paketinizi korumak için tamamlanan her adım:</p>
+          <ul class="stepper" id="create-stepper"></ul>
+          <div class="result-actions">
+            <button class="btn-primary" id="btn-view-package" type="button">
+              <span class="btn-icon">📦</span>
+              Paylaşım Paketini Görüntüle
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW: PAKETİ PAYLAŞ ============ -->
+    <section class="view" id="view-share">
+      <div class="view-header">
+        <h2>Paketi Paylaş</h2>
+        <p class="view-subtitle">Bu JSON paketini alıcıya gönderin. Özel anahtarı ayrı ve güvenli bir kanal üzerinden paylaşın.</p>
+      </div>
+
+      <div class="share-layout">
+        <!-- Paket JSON -->
+        <div class="glass-card" id="share-bundle-card">
+          <div class="card-title-row">
+            <h3>📦 Şifreli Paket</h3>
+            <span class="pill pill-info">Alıcıya gönderin</span>
+          </div>
+          <p class="helper-text">Şifreli mesaj, sarılmış anahtar, imza ve bütünlük hash'i içerir. Herkese açık paylaşılabilir.</p>
+          <div class="json-viewer" id="share-bundle-json">
+            <pre><code>Henüz paket oluşturulmadı. Önce <strong>Oluştur</strong> sekmesine gidin.</code></pre>
+          </div>
+          <div class="share-actions">
+            <button class="btn-ghost" id="btn-copy-bundle" type="button" disabled>
+              📋 JSON Kopyala
+            </button>
+            <button class="btn-ghost" id="btn-download-bundle" type="button" disabled>
+              ⬇️ .json İndir
+            </button>
+          </div>
+        </div>
+
+        <!-- Özel Anahtar -->
+        <div class="glass-card" id="share-key-card">
+          <div class="card-title-row">
+            <h3>🔑 Özel Anahtar (Private Key)</h3>
+            <span class="pill pill-warn">Gizli tutun!</span>
+          </div>
+          <p class="helper-text">Bunu alıcıya <strong>ayrı ve güvenli bir kanal</strong> üzerinden paylaşın (örn. yüz yüze, Signal vb.). Pakete dahil etmeyin.</p>
+          <div class="json-viewer" id="share-private-key">
+            <pre><code>Henüz anahtar üretilmedi.</code></pre>
+          </div>
+          <div class="share-actions">
+            <button class="btn-ghost" id="btn-copy-key" type="button" disabled>
+              📋 Anahtarı Kopyala
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW: PAKETİ DOĞRULA ============ -->
+    <section class="view" id="view-verify">
+      <div class="view-header">
+        <h2>Paketi Doğrula &amp; Çöz</h2>
+        <p class="view-subtitle">Alınan JSON paketini ve özel anahtarı yapıştırarak bütünlüğü doğrulayın, göndereni kimlik doğrulayın ve mesajı çözün.</p>
+      </div>
+
+      <div class="verify-layout">
+        <div class="glass-card verify-form-card">
+          <form id="verify-form" autocomplete="off">
+            <div class="form-group">
+              <label for="verify-bundle">Şifreli Paket JSON <span class="required-tag">zorunlu</span></label>
+              <textarea id="verify-bundle" rows="8" placeholder='JSON paketini buraya yapıştırın...'></textarea>
+              <div class="form-row">
+                <span class="helper-text">Gönderenden alınan JSON paketi.</span>
+                <label class="file-upload-inline" for="verify-file-input">
+                  📂 .json Yükle
+                  <input type="file" id="verify-file-input" accept=".json" class="file-input-hidden" />
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="verify-private-key">Özel Anahtar (PEM) <span class="required-tag">zorunlu</span></label>
+              <textarea id="verify-private-key" rows="6" placeholder="-----BEGIN PRIVATE KEY-----&#10;...&#10;-----END PRIVATE KEY-----"></textarea>
+              <span class="helper-text">Gönderen tarafından ayrıca paylaşılan RSA özel anahtarı.</span>
+            </div>
+
+            <button type="submit" class="btn-primary btn-lg" id="btn-verify">
+              <span class="btn-icon">🔍</span>
+              Doğrula &amp; Çöz
+            </button>
+          </form>
+        </div>
+
+        <div class="glass-card verify-results-card hidden" id="verify-results-card">
+          <h3>Doğrulama Sonuçları</h3>
+          <ul class="stepper" id="verify-stepper"></ul>
+
+          <div class="verify-verdict hidden" id="verify-verdict"></div>
+
+          <div class="decrypted-output hidden" id="decrypted-output">
+            <h4>Çözülmüş Mesaj</h4>
+            <div class="decrypted-message-box" id="decrypted-message"></div>
+          </div>
+
+          <div class="decrypted-file-output hidden" id="decrypted-file-output">
+            <h4>Çözülmüş Dosya</h4>
+            <button class="btn-ghost" id="btn-download-decrypted-file" type="button">
+              ⬇️ Çözülmüş Dosyayı İndir
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW: ARAÇLAR ============ -->
+    <section class="view" id="view-tools">
+      <div class="view-header">
+        <h2>Kriptografi Araçları</h2>
+        <p class="view-subtitle">TrustMail API'si tarafından desteklenen bağımsız kriptografik işlemlere doğrudan erişim.</p>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Mesaj Şifreleme -->
+        <div class="glass-card tool-card">
+          <h3>🔒 AES-256-GCM Şifreleme</h3>
+          <form id="tool-encrypt-form" autocomplete="off">
+            <div class="form-group">
+              <label for="tool-encrypt-text">Düz Metin</label>
+              <textarea id="tool-encrypt-text" rows="3" placeholder="Şifrelenecek mesaj..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="btn-tool-encrypt">Şifrele</button>
+          </form>
+          <div class="tool-output hidden" id="tool-encrypt-output"></div>
+        </div>
+
+        <!-- Metin Hash -->
+        <div class="glass-card tool-card">
+          <h3>#️⃣ SHA Hash</h3>
+          <form id="tool-hash-form" autocomplete="off">
+            <div class="form-group">
+              <label for="tool-hash-text">Hashlenecek Metin</label>
+              <textarea id="tool-hash-text" rows="3" placeholder="Hash hesaplanacak metin..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="tool-hash-algo">Algoritma</label>
+              <select id="tool-hash-algo">
+                <option value="sha256">SHA-256</option>
+                <option value="sha512">SHA-512</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" id="btn-tool-hash">Hash Hesapla</button>
+          </form>
+          <div class="tool-output hidden" id="tool-hash-output"></div>
+        </div>
+
+        <!-- RSA Anahtar Üretimi -->
+        <div class="glass-card tool-card">
+          <h3>🔑 RSA Anahtar Çifti</h3>
+          <p class="helper-text">Şifreleme ve imzalama için yeni bir 2048-bit RSA anahtar çifti üretin.</p>
+          <button class="btn-primary" id="btn-tool-keygen" type="button">Anahtar Üret</button>
+          <div class="tool-output hidden" id="tool-keygen-output"></div>
+        </div>
+
+        <!-- Mesaj İmzalama -->
+        <div class="glass-card tool-card">
+          <h3>✍️ RSA-PSS İmzalama</h3>
+          <form id="tool-sign-form" autocomplete="off">
+            <div class="form-group">
+              <label for="tool-sign-message">Mesaj</label>
+              <textarea id="tool-sign-message" rows="2" placeholder="İmzalanacak mesaj..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="tool-sign-key">Özel Anahtar (PEM)</label>
+              <textarea id="tool-sign-key" rows="4" placeholder="-----BEGIN PRIVATE KEY-----"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="btn-tool-sign">İmzala</button>
+          </form>
+          <div class="tool-output hidden" id="tool-sign-output"></div>
+        </div>
+
+        <!-- İmza Doğrulama -->
+        <div class="glass-card tool-card">
+          <h3>✅ İmza Doğrulama</h3>
+          <form id="tool-verify-form" autocomplete="off">
+            <div class="form-group">
+              <label for="tool-verify-message">Mesaj</label>
+              <textarea id="tool-verify-message" rows="2" placeholder="Orijinal mesaj..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="tool-verify-sig">İmza (Base64)</label>
+              <input type="text" id="tool-verify-sig" placeholder="Base64 formatında imza..." />
+            </div>
+            <div class="form-group">
+              <label for="tool-verify-key">Açık Anahtar (PEM)</label>
+              <textarea id="tool-verify-key" rows="4" placeholder="-----BEGIN PUBLIC KEY-----"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="btn-tool-verify">Doğrula</button>
+          </form>
+          <div class="tool-output hidden" id="tool-verify-output"></div>
+        </div>
+
+        <!-- Parola Hash -->
+        <div class="glass-card tool-card">
+          <h3>🔐 Parola Hashleme</h3>
+          <form id="tool-password-form" autocomplete="off">
+            <div class="form-group">
+              <label for="tool-password-text">Parola</label>
+              <input type="password" id="tool-password-text" placeholder="Parolayı girin..." />
+            </div>
+            <div class="form-group">
+              <label for="tool-password-algo">Algoritma</label>
+              <select id="tool-password-algo">
+                <option value="pbkdf2_sha256">PBKDF2-SHA256</option>
+                <option value="scrypt">Scrypt</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" id="btn-tool-password">Parolayı Hashle</button>
+          </form>
+          <div class="tool-output hidden" id="tool-password-output"></div>
+        </div>
+
+        <!-- Regex Doğrulama -->
+        <div class="glass-card tool-card">
+          <h3>📝 Regex Doğrulama</h3>
+          <form id="tool-regex-form" autocomplete="off">
+            <div class="form-group">
+              <label for="tool-regex-email">E-posta</label>
+              <input type="text" id="tool-regex-email" placeholder="ornek@mail.com" />
+            </div>
+            <div class="form-group">
+              <label for="tool-regex-phone">Telefon</label>
+              <input type="text" id="tool-regex-phone" placeholder="+90 555 123 45 67" />
+            </div>
+            <div class="form-group">
+              <label for="tool-regex-iban">IBAN</label>
+              <input type="text" id="tool-regex-iban" placeholder="TR330006100519786457841326" />
+            </div>
+            <div class="form-group">
+              <label for="tool-regex-tckn">T.C. Kimlik No</label>
+              <input type="text" id="tool-regex-tckn" placeholder="10000000146" />
+            </div>
+            <div class="form-group">
+              <label for="tool-regex-cc">Kredi Kartı</label>
+              <input type="text" id="tool-regex-cc" placeholder="4111 1111 1111 1111" />
+            </div>
+            <button type="submit" class="btn-primary" id="btn-tool-regex">Doğrula</button>
+          </form>
+          <div class="tool-output hidden" id="tool-regex-output"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="app-footer" id="app-footer">
+    <div class="footer-inner">
+      <p>TrustMail — AES-256-GCM · RSA-2048 OAEP · RSA-PSS · PBKDF2/Scrypt · SHA-256/512</p>
+      <p class="footer-muted">Tüm kriptografik işlemler sunucu tarafında çalışır. Hiçbir veri saklanmaz.</p>
+      <p class="footer-muted">Bilgi Güvenliği ve Kriptografi Dersi — Dönem Sonu Projesi — Takım Apex</p>
+    </div>
+  </footer>
+
+  <!-- Yükleniyor Ekranı -->
+  <div class="loading-overlay hidden" id="loading-overlay">
+    <div class="loading-spinner">
+      <div class="spinner-ring"></div>
+      <p>İşleniyor...</p>
+    </div>
+  </div>
+
+  <!-- Bildirim Alanı -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
