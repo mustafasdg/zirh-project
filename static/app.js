@@ -728,6 +728,71 @@
     });
   }
 
+  /* ================================================================
+     VERİTABANI
+     ================================================================ */
+
+  async function loadDbRecords() {
+    const tbody = $("#db-table-body");
+    const countEl = $("#db-record-count");
+    try {
+      const res = await fetch("/api/messages");
+      const data = await res.json();
+      const records = data.data || [];
+
+      countEl.textContent = `${records.length} kayit`;
+
+      if (records.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="db-empty">Henuz kayit yok. Araclar sekmesinden bir mesaj sifreleyin.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = records.map((r) => `
+        <tr>
+          <td class="db-id">${r.id}</td>
+          <td class="db-date">${escapeHtml(r.tarih)}</td>
+          <td><span class="db-badge">${escapeHtml(r.algoritma)}</span></td>
+          <td class="mono db-cipher">${escapeHtml(r.ciphertext.substring(0, 40))}...</td>
+          <td class="mono db-nonce">${escapeHtml(r.nonce)}</td>
+          <td class="mono db-tag">${escapeHtml(r.tag)}</td>
+        </tr>
+      `).join("");
+    } catch {
+      tbody.innerHTML = '<tr><td colspan="6" class="db-empty db-error">Veritabanina baglanılamadi.</td></tr>';
+      countEl.textContent = "Hata";
+    }
+  }
+
+  const btnDbRefresh = $("#btn-db-refresh");
+  if (btnDbRefresh) {
+    btnDbRefresh.addEventListener("click", async () => {
+      btnDbRefresh.disabled = true;
+      await loadDbRecords();
+      btnDbRefresh.disabled = false;
+      toast("Kayitlar yenilendi.", "success");
+    });
+  }
+
+  const btnDbClear = $("#btn-db-clear");
+  if (btnDbClear) {
+    btnDbClear.addEventListener("click", async () => {
+      if (!confirm("Tum kayitlar silinecek. Emin misiniz?")) return;
+      try {
+        await fetch("/api/messages", { method: "DELETE" });
+        await loadDbRecords();
+        toast("Tum kayitlar temizlendi.", "success");
+      } catch {
+        toast("Temizleme basarisiz.", "error");
+      }
+    });
+  }
+
+  // Veritabani sekmesine gecince otomatik yukle
+  const navDatabase = $("#nav-database");
+  if (navDatabase) {
+    navDatabase.addEventListener("click", () => loadDbRecords());
+  }
+
   /* ---- Başlatma ---- */
   console.log("Zırh Vault yüklendi.");
 })();

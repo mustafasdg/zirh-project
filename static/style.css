@@ -476,3 +476,152 @@ button[type="submit"]:active, #btn-generate-rsa:active { transform: translateY(0
 .ghost-btn { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); padding: 0.5rem 1rem; border-radius: var(--radius-sm); cursor: pointer; transition: all var(--transition); font-family: inherit; }
 .ghost-btn:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--primary); }
 .ghost-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ================================================================
+   HİKAYE / ROL ELEMANLARI
+   ================================================================ */
+.brand-tagline {
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  display: block;
+  margin-top: -2px;
+}
+
+.scenario-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 100%);
+  border: 1px solid #c7d2fe;
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.75rem;
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+.scenario-icon {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-top: 1px;
+}
+.scenario-text strong { color: var(--primary); }
+
+.role-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.4rem;
+}
+.role-sender {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+.role-receiver {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+/* ================================================================
+   VERİTABANI SAYFASI
+   ================================================================ */
+.db-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.db-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.db-badge {
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.db-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.btn-danger {
+  color: var(--bad) !important;
+  border-color: var(--bad) !important;
+}
+.btn-danger:hover {
+  background: var(--bad-bg) !important;
+}
+.db-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+.db-table thead tr {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+}
+.db-table th {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.db-table td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+.db-table tbody tr:last-child td { border-bottom: none; }
+.db-table tbody tr:hover { background: var(--surface); }
+.db-id { font-weight: 700; color: var(--primary); width: 3rem; }
+.db-date { white-space: nowrap; color: var(--text-secondary); }
+.db-cipher, .db-nonce, .db-tag {
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 0.78rem;
+  word-break: break-all;
+  color: var(--text-secondary);
+}
+.db-empty {
+  text-align: center;
+  padding: 2.5rem !important;
+  color: var(--muted);
+  font-style: italic;
+}
+.db-error { color: var(--bad) !important; }
