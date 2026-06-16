@@ -28,6 +28,7 @@ from app.hash_security import (
 	verify_password,
 )
 from app.validators import validate_all
+from app.database import init_db, save_encrypted_message, fetch_messages, clear_messages
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -71,6 +72,8 @@ app = FastAPI(
 )
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
+
+init_db()
 
 
 def _load_aes_key() -> bytes:
@@ -339,9 +342,11 @@ async def encrypt_endpoint(
 	try:
 		key = _load_aes_key()
 		encrypted = encrypt_message(plaintext=plaintext.strip(), key=key)
+		msg_id = save_encrypted_message(encrypted["ciphertext"], encrypted["nonce"], encrypted["tag"])
+		db_note = f" (DB kayıt #{msg_id})" if msg_id else ""
 		context["encrypt_result"] = {
 			"ok": True,
-			"message": "Mesaj başarıyla şifrelendi.",
+			"message": f"Mesaj başarıyla şifrelendi ve veritabanına kaydedildi.{db_note}",
 			"data": encrypted,
 		}
 	except ValueError as exc:
@@ -788,6 +793,17 @@ async def integrate_all_endpoint(request: Request) -> dict[str, Any]:
 @app.get("/api/health")
 async def health_check() -> dict[str, Any]:
 	return {"status": "ok"}
+
+
+@app.get("/api/messages")
+async def get_messages_endpoint() -> dict[str, Any]:
+	return _ok_response(fetch_messages(50), "Sifrelenmis mesajlar listelendi.")
+
+
+@app.delete("/api/messages")
+async def delete_messages_endpoint() -> dict[str, Any]:
+	clear_messages()
+	return _ok_response(None, "Mesajlar temizlendi.")
 
 
 class SharePackageRequest(BaseModel):
